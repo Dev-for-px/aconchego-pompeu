@@ -12,6 +12,7 @@ Toda mudança enviada para o ar entra aqui no topo, em linguagem simples.
 
 ## 1.3.2 — 30/11/2026
 - Site preparado para rodar também na **Hostinger** (aconchegopompeu.com.br), além da Vercel: o servidor da Hostinger usa um Linux mais antigo, então lá o site é montado com `npm run build:hostinger` (webpack + compilador em WebAssembly) e as fotos são servidas como já chegam (leves e em WebP), sem redimensionar no servidor
+- Imagem de compartilhamento (link no WhatsApp/redes) virou um arquivo pronto (`src/app/opengraph-image.png`), idêntico ao anterior, porque o gerador automático não compila na Hostinger
 - Nada muda no visual nem no painel; os dois endereços usam o mesmo banco (Supabase)
 
 ## 1.3.1 — 18/11/2026
