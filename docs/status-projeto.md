@@ -13,6 +13,8 @@
 - Linktree: https://linktr.ee/restaurantepizzariaaconchego
 
 ## Infra
+- **Hostinger (30/11):** plano Unlimited (4 anos, até 2030), servidor no Brasil (ascenty), usuário `u449683284`. Site Node.js em **aconchegopompeu.com.br**, ligado ao GitHub (cada push na `main` faz deploy sozinho). Build: `npm run build:hostinger` (webpack + SWC em WebAssembly, porque o Linux de lá é antigo). Variáveis: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL=https://aconchegopompeu.com.br`, `HOSTINGER=1`. Usa o **mesmo Supabase** da Vercel
+- DNS no Cloudflare: A `@` → IP da Hostinger, CNAME `www` → domínio; SSL da Hostinger instalado com nuvem cinza, depois proxy laranja + SSL "Completo (estrito)"
 - Site (provisório): https://aconchego-pompeu.vercel.app
 - Código: https://github.com/Dev-for-px/aconchego-pompeu (push na `main` = deploy automático)
 - Vercel: https://vercel.com/phar/aconchego-pompeu (Framework Preset = Next.js)
@@ -66,6 +68,9 @@
 - Versão 1.3.1 (18/11): Almoço de hoje com topo enxuto e botão do marmitex na primeira tela do celular
 
 ## Pendências
+- [ ] Conferir aconchegopompeu.com.br no ar (DNS + SSL) e testar painel/pedido lá
+- [ ] Quando a cliente aprovar: apagar o projeto da Vercel; depois, etapa separada para migrar o banco do Supabase para MySQL da Hostinger (reescrever login, permissões, funções e fotos) e só então desligar o Supabase
+- [ ] Vercel ainda indexa com o endereço vercel.app: pôr `NEXT_PUBLIC_SITE_URL=https://aconchegopompeu.com.br` lá também (ou desligar) para não duplicar no Google
 - [ ] Ano da casa: o site usa **1989** e o slogan "O sabor que acolhe a família de Pompéu desde 1989" (16/11); o briefing dizia fundação em 21/10/2010 — confirmar a história com a Helena/José Carlos e igualar no Google Meu Negócio
 - [ ] Conferir no painel (Almoço › Preços do marmitex) os preços reais: hoje Grande R$ 28 / especial R$ 32 e Pequena R$ 24 / especial R$ 28
 - [ ] Testar logado no painel: Equipe (remover/editar), Clientes, busca (Ctrl+K) e FAQ travado com o login da Helena
